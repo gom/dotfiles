@@ -5,5 +5,5 @@ import = [
 {{- else if eq .chezmoi.os "darwin" }}
   "~/.config/alacritty/macos.toml",
 {{- end }}
-  "~/.config/alacritty/color_solarized_dark.toml"
+  "~/.config/alacritty/themes/themes/{{ .alacritty.theme | default "solarized_dark" }}.toml"
 ]

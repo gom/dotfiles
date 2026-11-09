@@ -1,3 +1,6 @@
+[alacritty]
+theme = "solarized_dark"
+
 [system_packages]
   [system_packages.arch]
   packages = ["base-devel", "zsh", "ttf-noto-nerd", "noto-fonts-cjk"]
