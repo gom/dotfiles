@@ -45,14 +45,13 @@ bun = "latest"
 "github:ogulcancelik/herdr" = "latest"
 claude-code  = "latest"
 codex        = "latest"
-opencode     = "latest"
 "npm:context-mode" = "latest"
 "npm:skills" = "latest"
 rtk = "latest"
 herdr = "latest"
 "npm:@tobilu/qmd" = "latest"
 worktrunk = "latest"
-
+opencode = { version = "latest", postinstall = "bun pm trust @opencode/cli" }
 
 [env]
 STARSHIP_CONFIG = '{{env.HOME}}/.config/starship/starship.toml'

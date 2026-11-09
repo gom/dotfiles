@@ -167,14 +167,6 @@
     }
   },
   "mcp": {
-    "github": {
-      "type": "local",
-      "command": ["/usr/local/bin/github-mcp-server", "stdio"],
-      "enabled": true,
-      "environment": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_TOKEN"
-      }
-    },
     "drawio": {
       "type": "remote",
       "url": "https://mcp.draw.io/mcp",
@@ -211,9 +203,9 @@
       ]
     }
   },
-  "plugin": [
-    "context-mode",
-    "superpowers@git+https://github.com/obra/superpowers.git"
+  "plugins": [
+    "superpowers@git+https://github.com/obra/superpowers.git",
+    "context-mode"
   ],
   "provider": {
     "ollama": {
