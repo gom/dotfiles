@@ -23,6 +23,9 @@ esac
 # Ollama
 export OLLAMA_BASE_URL="${OLLAMA_BASE_URL:-http://localhost:11434}"
 
+# worktrunk
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init bash)"; fi
+
 if [ -f "$HOME/.bashrc.local" ]; then
     source "$HOME/.bashrc.local"
 fi

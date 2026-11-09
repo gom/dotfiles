@@ -2,8 +2,10 @@
 zsh_cache_init() {
   local name="$1"
   shift
+  (( $+commands[$name] )) || return 0
+
   local cache_file="${XDG_CACHE_HOME}/zsh/init/${name}.zsh"
-  local bin_file="$(mise where ${name} 2> /dev/null)/${name}"
+  local bin_file="${commands[$name]}"
 
   if [[ ! -f "$cache_file" || "$bin_file" -nt "$cache_file" ]]; then
     echo "Update an init cache: ${bin_file}"
@@ -20,6 +22,9 @@ zsh_cache_init atuin atuin init zsh
 # zoxide init make completions
 export _ZO_DOCTOR=0
 zsh_cache_init zoxide zoxide init zsh #--cmd cd
+
+# worktrunk
+zsh_cache_init wt wt config shell init zsh
 
 # Generate completions if missing
 zsh_generate_completions() {
