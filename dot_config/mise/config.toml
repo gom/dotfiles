@@ -51,7 +51,7 @@ rtk = "latest"
 herdr = "latest"
 "npm:@tobilu/qmd" = "latest"
 worktrunk = "latest"
-opencode = { version = "latest", postinstall = "bun pm trust @opencode/cli" }
+opencode = { version = "latest", allow_builds = ["@opencode/cli"], bun_args = "--trust" }
 
 [env]
 STARSHIP_CONFIG = '{{env.HOME}}/.config/starship/starship.toml'
@@ -63,3 +63,6 @@ experimental = true
 verbose = false
 
 npm.package_manager = "bun"
+
+[settings.github]
+credential_command = "gh auth token"
