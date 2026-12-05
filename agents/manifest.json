@@ -4,9 +4,24 @@
       {
         "source": "https://github.com/mattpocock/skills",
         "skills": [
-          "grill-me",
+          "grilling",
           "improve-codebase-architecture",
+          "domain-modeling",
+          "handoff",
           "grill-with-docs"
+        ]
+      },
+      {
+        "source": "https://github.com/obra/superpowers",
+        "skills": [
+          "brainstorming",
+          "receiving-code-review",
+          "requesting-code-review",
+          "systematic-debugging",
+          "using-git-worktree",
+          "verification-before-completion",
+          "finishing-a-development-branch",
+          "writing-skills"
         ]
       },
       {
