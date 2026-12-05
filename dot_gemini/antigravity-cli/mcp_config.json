@@ -10,7 +10,11 @@
       }
     },
     "context-mode": {
-      "command": "context-mode"
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "context-mode"
+      ]
     },
     "drawio": {
       "serverUrl": "https://mcp.draw.io/mcp"
