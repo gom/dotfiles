@@ -134,6 +134,10 @@
       ],
       "enabled": true
     },
+    "qmd": {
+      "type": "local",
+      "command": ["qmd", "mcp"]
+    },
     "headroom": {
       "type": "local",
       "command": [
