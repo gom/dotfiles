@@ -52,6 +52,8 @@ herdr = "latest"
 "npm:@tobilu/qmd" = "latest"
 worktrunk = "latest"
 opencode = { version = "latest", allow_builds = ["@opencode/cli"], bun_args = "--trust" }
+pi = "latest"
+"npm:t3" = "latest"
 
 [env]
 STARSHIP_CONFIG = '{{env.HOME}}/.config/starship/starship.toml'
