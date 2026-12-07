@@ -51,7 +51,7 @@ rtk = "latest"
 herdr = "latest"
 "npm:@tobilu/qmd" = "latest"
 worktrunk = "latest"
-opencode = { version = "latest", allow_builds = ["@opencode/cli"], bun_args = "--trust" }
+opencode = "latest"
 pi = "latest"
 "npm:t3" = "latest"
 
