@@ -266,11 +266,11 @@
     },
     "general": {
       "model": "openrouter/openai/gpt-6.2-sol#low",
-      "steps": 10
+      "steps": 30
     },
     "explore": {
       "model": "openrouter/~deepseek/deepseek-flash-latest#low",
-      "steps": 10
+      "steps": 20
     }
   }
 }
