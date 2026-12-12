@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "share": "disabled",
-  "autoupdate": false,
+  "update": "disable",
   "permission": {
     "bash": {
       "*": "allow",
@@ -110,43 +110,48 @@
     }
   },
   "mcp": {
-    "drawio": {
-      "type": "remote",
-      "url": "https://mcp.draw.io/mcp",
-      "enabled": true
-    },
-    "tavily": {
-      "type": "remote",
-      "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=$TAVILY_API_KEY",
-      "enabled": true
-    },
-    "serena": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "--from",
-        "git+https://github.com/oraios/serena",
-        "serena",
-        "start-mcp-server",
-        "--context",
-        "ide",
-        "--project-from-cwd"
-      ],
-      "enabled": true
-    },
-    "qmd": {
-      "type": "local",
-      "command": ["qmd", "mcp"]
+    "servers": {
+      "drawio": {
+        "type": "remote",
+        "url": "https://mcp.draw.io/mcp",
+        "disabled": false
+      },
+      "tavily": {
+        "type": "remote",
+        "url": "https://mcp.tavily.com/mcp/?tavilyApiKey={env:TAVILY_API_KEY}",
+        "disabled": false
+      },
+      "serena": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "git+https://github.com/oraios/serena",
+          "serena",
+          "start-mcp-server",
+          "--context",
+          "ide",
+          "--project-from-cwd"
+        ],
+        "disabled": false
+      },
+      "qmd": {
+        "type": "local",
+        "command": [
+          "qmd",
+          "mcp"
+        ]
+      }
     }
   },
   "plugins": [
     "context-mode"
   ],
-  "provider": {
+  "providers": {
     "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (local)",
-      "options": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
         "baseURL": "{env:OLLAMA_BASE_URL}/v1"
       },
       "models": {
@@ -167,84 +172,66 @@
         }
       }
     },
-    "openrouter" : {
+    "openrouter": {
       "models": {
-        "z-ai/glm-5.3-flash":{
-          "name": "[Manual] GLM 5.3 Flash",
-          "options": {
+        "~deepseek/deepseek-flash-latest": {
+          "name": "[Manual] DeepSeek Flash Latest",
+          "body": {
             "provider": {
-              "order": ["z-ai", "novita", "relace"],
-              "allow_fallbacks": false,
-              "sort": "price"
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
             }
           }
         },
         "deepseek/deepseek-v4.1-flash-1017": {
           "name": "[Manual] DeepSeek V4.1 Flash 1017",
-          "options": {
+          "body": {
             "provider": {
-              "order": ["deepinfra","inference-net", "relace"],
-              "allow_fallbacks": false,
-              "sort": "price"
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
             }
           }
         },
-        "moonshotai/kimi-k3.1-pro": {
-          "name": "[Manual] Kimi K3.1 Pro",
-          "options": {
+        "z-ai/glm-5.3-flash": {
+          "name": "[Manual] GLM 5.3 Flash",
+          "body": {
             "provider": {
-              "order": ["moonshotai"],
-              "allow_fallbacks": false,
-              "sort": "price"
-            }
-          }
-        },
-        "minimax/minimax-m3.1-flash": {
-          "name": "[Manual] MiniMax M3.1 Flash",
-          "options": {
-            "provider": {
-              "order": ["minimax", "digitalocean"],
-              "allow_fallbacks": false,
-              "sort": "price"
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
             }
           }
         },
         "tencent/hy4-flash": {
           "name": "[Manual] Hy4 Flash",
-          "options": {
+          "body": {
             "provider": {
-              "order": ["tencent", "novita", "deepinfra"],
-              "allow_fallbacks": false,
-              "sort": "price"
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
             }
           }
         },
-        "openai/gpt-6-luna": {
-          "name": "[Manual] GPT-6 Luna",
-          "limit": {
-            "context": 260000,
-            "output": 16384
-          },
-          "options": {
+        "amazon/ergo-1.0": {
+          "name": "[Manual] Amazon Ergo",
+          "body": {
             "provider": {
-              "order": ["openai"],
-              "allow_fallbacks": false,
-              "sort": "price"
+              "quantizations": ["mxfp4", "unknown"],
+              "sort": "price",
+              "allow_fallbacks": true
             }
           }
+        },
+        "minimax/minimax-m4": {
+          "name": "[Manual] MiniMax M4"
         },
         "openai/gpt-6.2-sol": {
           "name": "[Manual] GPT-6.2 Sol",
           "limit": {
             "context": 260000,
             "output": 16384
-          },
-          "options": {
-            "provider": {
-              "order": ["openai"],
-              "allow_fallbacks": false,
-              "sort": "price"
-            }
           }
         },
         "openai/gpt-6.1-terra": {
@@ -252,18 +239,38 @@
           "limit": {
             "context": 260000,
             "output": 16384
-          },
-          "options": {
-            "provider": {
-              "order": ["openai"],
-              "allow_fallbacks": false,
-              "sort": "price"
-            }
           }
-        },
+        }
       }
     }
   },
-  "enabled_providers": ["openrouter"],
-  "small_model": "openrouter/~deepseek/deepseek-flash-latest"
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "openrouter",
+      "effect": "allow"
+    }
+  ],
+  "agents": {
+    "title": {
+      "model": {
+        "providerID": "openrouter",
+        "model": "z-ai/glm-5.3-flash",
+        "variant": "none"
+      }
+    },
+    "general": {
+      "model": "openrouter/openai/gpt-6.2-sol#low",
+      "steps": 10
+    },
+    "explore": {
+      "model": "openrouter/~deepseek/deepseek-flash-latest#low",
+      "steps": 10
+    }
+  }
 }

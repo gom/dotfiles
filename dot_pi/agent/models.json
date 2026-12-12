@@ -12,6 +12,59 @@
           "name": "[Manual] GPT-6.1 Terra",
           "contextWindow": 260000,
           "maxTokens": 16384
+        },
+        "z-ai/glm-5.3-flash": {
+          "name": "[Manual] GLM 5.3 Flash",
+          "compat": {
+            "openRouterRouting": {
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "tencent/hy4-flash": {
+          "name": "[Manual] Hy4 Flash",
+          "compat": {
+            "openRouterRouting": {
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "amazon/ergo-1.0": {
+          "name": "[Manual] Amazon Ergo",
+          "compat": {
+            "openRouterRouting": {
+              "quantizations": ["mxfp4", "unknown"],
+              "sort": "price",
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "minimax/minimax-m4": {
+          "name": "[Manual] MiniMax M4"
+        },
+        "~deepseek/deepseek-flash-latest": {
+          "name": "[Manual] DeepSeek Flash Latest",
+          "compat": {
+            "openRouterRouting": {
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
+            }
+          }
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "name": "[Manual] DeepSeek V4.1 Flash 1017",
+          "compat": {
+            "openRouterRouting": {
+              "quantizations": ["fp8"],
+              "sort": "price",
+              "allow_fallbacks": true
+            }
+          }
         }
       }
     }
