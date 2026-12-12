@@ -137,17 +137,6 @@
     "qmd": {
       "type": "local",
       "command": ["qmd", "mcp"]
-    },
-    "headroom": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "--from",
-        "headroom-ai[mcp]",
-        "headroom",
-        "mcp",
-        "serve"
-      ]
     }
   },
   "plugins": [
@@ -180,16 +169,6 @@
     },
     "openrouter" : {
       "models": {
-        "z-ai/glm-5.3":{
-          "name": "[Manual] GLM 5.3",
-          "options": {
-            "provider": {
-              "order": ["z-ai"],
-              "allow_fallbacks": false,
-              "sort": "price"
-            }
-          }
-        },
         "z-ai/glm-5.3-flash":{
           "name": "[Manual] GLM 5.3 Flash",
           "options": {
@@ -210,16 +189,6 @@
             }
           }
         },
-        "moonshotai/kimi-k3": {
-          "name": "[Manual] Kimi K3",
-          "options": {
-            "provider": {
-              "order": ["moonshotai", "modal"],
-              "allow_fallbacks": false,
-              "sort": "price"
-            }
-          }
-        },
         "moonshotai/kimi-k3.1-pro": {
           "name": "[Manual] Kimi K3.1 Pro",
           "options": {
@@ -229,9 +198,6 @@
               "sort": "price"
             }
           }
-        },
-        "qwen/qwen3.8-max-0902": {
-          "name": "[Manual] Qwen 3.8 Max 0902"
         },
         "minimax/minimax-m3.1-flash": {
           "name": "[Manual] MiniMax M3.1 Flash",
@@ -243,18 +209,8 @@
             }
           }
         },
-        "stepfun/step-5-preview": {
-          "name": "[Manual] Step 5 Preview",
-          "options": {
-            "provider": {
-              "order": ["stepfun"],
-              "allow_fallbacks": false,
-              "sort": "price"
-            }
-          }
-        },
-        "tencent/hy4-preview": {
-          "name": "[Manual] Hy4 Preview",
+        "tencent/hy4-flash": {
+          "name": "[Manual] Hy4 Flash",
           "options": {
             "provider": {
               "order": ["tencent", "novita", "deepinfra"],
@@ -265,6 +221,10 @@
         },
         "openai/gpt-6-luna": {
           "name": "[Manual] GPT-6 Luna",
+          "limit": {
+            "context": 260000,
+            "output": 16384
+          },
           "options": {
             "provider": {
               "order": ["openai"],
@@ -273,11 +233,29 @@
             }
           }
         },
-        "anthropic/claude-sonnet-5.5": {
-          "name": "[Manual] Claude Sonnet 5.5",
+        "openai/gpt-6.2-sol": {
+          "name": "[Manual] GPT-6.2 Sol",
+          "limit": {
+            "context": 260000,
+            "output": 16384
+          },
           "options": {
             "provider": {
-              "order": ["anthropic"],
+              "order": ["openai"],
+              "allow_fallbacks": false,
+              "sort": "price"
+            }
+          }
+        },
+        "openai/gpt-6.1-terra": {
+          "name": "[Manual] GPT-6.1 Terra",
+          "limit": {
+            "context": 260000,
+            "output": 16384
+          },
+          "options": {
+            "provider": {
+              "order": ["openai"],
               "allow_fallbacks": false,
               "sort": "price"
             }
@@ -287,5 +265,5 @@
     }
   },
   "enabled_providers": ["openrouter"],
-  "small_model": "openrouter/deepseek/deepseek-v4.1-flash"
+  "small_model": "openrouter/~deepseek/deepseek-flash-latest"
 }

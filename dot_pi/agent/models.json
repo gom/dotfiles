@@ -1,0 +1,19 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "openrouter": {
+      "modelOverrides": {
+        "openai/gpt-6.2-sol": {
+          "name": "[Manual] GPT-6.2 Sol",
+          "contextWindow": 260000,
+          "maxTokens": 16384
+        },
+        "openai/gpt-6.1-terra": {
+          "name": "[Manual] GPT-6.1 Terra",
+          "contextWindow": 260000,
+          "maxTokens": 16384
+        }
+      }
+    }
+  }
+}
