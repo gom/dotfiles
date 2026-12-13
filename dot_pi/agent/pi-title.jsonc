@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "model": "openrouter/~deepseek/deepseek-flash-latest:off",
+  "maxTokens": 30,
+  "maxLength": 60,
+  "refreshTurns": 4
+}
